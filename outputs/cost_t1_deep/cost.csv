@@ -1,0 +1,26 @@
+kind,threads,item,value,unit
+-,1,rss after importing torch,279.5273,MiB
+deep,1,parameters,54177,count
+deep,1,weights as float32 (update size),211.6289,KiB
+deep,1,saved state_dict file,216.6123,KiB
+deep,1,rss after building model,284.8633,MiB
+deep,1,inference batch=1 p50,0.157,ms
+deep,1,inference batch=1 p95,0.2934,ms
+deep,1,inference batch=1 per row (mean),186.101,us
+deep,1,inference batch=50 p50,0.3288,ms
+deep,1,inference batch=50 p95,0.4537,ms
+deep,1,inference batch=50 per row (mean),6.9942,us
+deep,1,inference batch=500 p50,1.8058,ms
+deep,1,inference batch=500 p95,2.7213,ms
+deep,1,inference batch=500 per row (mean),3.95,us
+deep,1,inference batch=5000 p50,21.2856,ms
+deep,1,inference batch=5000 p95,31.6071,ms
+deep,1,inference batch=5000 per row (mean),4.6385,us
+deep,1,rss after inference,304.2891,MiB
+deep,1,local training: 3 epochs x 16740 rows,0.7893,s
+deep,1,rss after training,397.6602,MiB
+deep,1,peak rss so far,397.3945,MiB
+deep,1,server aggregation fedavg (10 clients),0.5753,ms
+deep,1,server aggregation median (10 clients),14.4952,ms
+deep,1,server aggregation trimmed (10 clients),14.5303,ms
+deep,1,server aggregation krum (10 clients),9.6073,ms

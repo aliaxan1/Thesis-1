@@ -1,0 +1,8 @@
+CPU(s):                                  8
+Model name:                              Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz
+CPU(s) scaling MHz:                      23%
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       6.4Gi       1.1Gi       812Mi       8.3Gi       8.3Gi
+Swap:          3.7Gi        12Ki       3.7Gi
+7.0.0-43-generic
+Python 3.13.18

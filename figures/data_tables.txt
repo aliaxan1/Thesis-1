@@ -1,0 +1,350 @@
+
+=== id check ===
+     model              variant   mean    std  count
+   deep_40 id_set_to_train_mean 0.8988    NaN      1
+   deep_40          id_shuffled 0.7950 0.0033     10
+   deep_40             original 0.9815    NaN      1
+shallow_40 id_set_to_train_mean 0.9248    NaN      1
+shallow_40          id_shuffled 0.8482 0.0022     10
+shallow_40             original 0.9716    NaN      1
+
+=== centralized baselines (5 seeds) ===
+   arch feature_set    kind  n_params  acc_mean  acc_std  f1_mean  f1_std  recall_mean  recall_std  n_seeds
+authors          20 shallow     11265    0.9366   0.0015   0.9360  0.0015       0.9270      0.0040        5
+authors          20    deep     49313    0.9424   0.0016   0.9410  0.0016       0.9192      0.0046        5
+authors  40_with_id shallow     21505    0.9697   0.0018   0.9696  0.0018       0.9674      0.0048        5
+authors  40_with_id    deep     54433    0.9757   0.0022   0.9756  0.0021       0.9703      0.0040        5
+authors    39_no_id shallow     20993    0.9380   0.0013   0.9373  0.0012       0.9269      0.0029        5
+authors    39_no_id    deep     54177    0.9466   0.0015   0.9454  0.0015       0.9261      0.0020        5
+
+=== federated experiments (final round, mean/std over 3 seeds) ===
+                                     setting    mode  acc_mean  acc_std  recall_mean  recall_std  seeds
+      deep even data 30 rounds 1 local epoch central    0.9438   0.0001       0.9306      0.0035      3
+      deep even data 30 rounds 1 local epoch  fedavg    0.9295   0.0002       0.9032      0.0078      3
+      deep even data 30 rounds 1 local epoch fedprox    0.9267   0.0007       0.9054      0.0033      3
+      deep even data 30 rounds 1 local epoch   local    0.9232   0.0002       0.9095      0.0023      3
+     deep even data 100 rounds 1 local epoch  fedavg    0.9379   0.0009       0.9146      0.0018      3
+     deep even data 30 rounds 3 local epochs  fedavg    0.9371   0.0010       0.9161      0.0019      3
+    deep uneven data 30 rounds 1 local epoch central    0.9438   0.0001       0.9306      0.0035      3
+    deep uneven data 30 rounds 1 local epoch  fedavg    0.9263   0.0049       0.9265      0.0222      3
+    deep uneven data 30 rounds 1 local epoch fedprox    0.9248   0.0084       0.9252      0.0136      3
+    deep uneven data 30 rounds 1 local epoch   local    0.8584   0.0078       0.8719      0.0651      3
+   deep uneven data 30 rounds 3 local epochs  fedavg    0.9328   0.0096       0.9357      0.0139      3
+   deep uneven data 30 rounds 3 local epochs fedprox    0.9323   0.0026       0.9206      0.0121      3
+shallow uneven data 30 rounds 3 local epochs central    0.9419   0.0018       0.9412      0.0007      3
+shallow uneven data 30 rounds 3 local epochs  fedavg    0.9278   0.0089       0.9401      0.0272      3
+shallow uneven data 30 rounds 3 local epochs fedprox    0.9271   0.0039       0.9350      0.0144      3
+shallow uneven data 30 rounds 3 local epochs   local    0.8697   0.0150       0.8717      0.0625      3
+
+=== poisoning (average of last 5 rounds, mean/std over 3 seeds) ===
+   attack  malicious aggregator  acc_mean  acc_std  recall_mean  recall_std  fpr_mean  fpr_std
+labelflip          1     fedavg    0.9132   0.0315       0.9563      0.0323    0.1299   0.0949
+labelflip          1       krum    0.9067   0.0142       0.8948      0.0371    0.0814   0.0190
+labelflip          1     median    0.9205   0.0148       0.9218      0.0436    0.0809   0.0730
+labelflip          1    trimmed    0.9192   0.0201       0.9254      0.0445    0.0870   0.0848
+labelflip          2     fedavg    0.8855   0.0442       0.9611      0.0556    0.1902   0.1425
+labelflip          2       krum    0.9100   0.0083       0.9129      0.0552    0.0928   0.0554
+labelflip          2     median    0.9130   0.0199       0.9319      0.0524    0.1059   0.0877
+labelflip          2    trimmed    0.9087   0.0233       0.9395      0.0547    0.1222   0.0980
+labelflip          3     fedavg    0.8635   0.0896       0.8989      0.1016    0.1719   0.2486
+labelflip          3       krum    0.9008   0.0055       0.9033      0.0551    0.1016   0.0542
+labelflip          3     median    0.9121   0.0279       0.9340      0.0497    0.1098   0.1042
+labelflip          3    trimmed    0.9086   0.0321       0.9363      0.0542    0.1190   0.1154
+     none          0     fedavg    0.9279   0.0085       0.9428      0.0192    0.0869   0.0362
+     none          0       krum    0.8880   0.0119       0.8514      0.0905    0.0754   0.0673
+     none          0     median    0.9129   0.0109       0.8970      0.0670    0.0713   0.0884
+     none          0    trimmed    0.9125   0.0150       0.9008      0.0676    0.0758   0.0973
+    scale          1     fedavg    0.9231   0.0146       0.8930      0.0633    0.0468   0.0478
+    scale          1       krum    0.9059   0.0141       0.8872      0.0435    0.0754   0.0290
+    scale          1     median    0.9147   0.0105       0.8986      0.0644    0.0692   0.0843
+    scale          1    trimmed    0.9137   0.0129       0.8993      0.0662    0.0719   0.0918
+    scale          2     fedavg    0.7191   0.1571       0.6189      0.1730    0.1806   0.1426
+    scale          2       krum    0.9098   0.0084       0.9130      0.0550    0.0935   0.0544
+    scale          2     median    0.9158   0.0109       0.9000      0.0632    0.0684   0.0837
+    scale          2    trimmed    0.9143   0.0134       0.8996      0.0657    0.0711   0.0910
+    scale          3     fedavg    0.6185   0.0434       0.6335      0.0462    0.3965   0.0797
+    scale          3       krum    0.9061   0.0033       0.9299      0.0501    0.1177   0.0547
+    scale          3     median    0.9163   0.0126       0.8966      0.0505    0.0640   0.0736
+    scale          3    trimmed    0.9047   0.0300       0.8636      0.0054    0.0542   0.0564
+
+=== evasion, 3 seeds (mean/std) ===
+                         level_0 level_1    adv    std
+                             acc    mean 0.9152 0.9386
+                             acc     std 0.0005 0.0011
+                          recall    mean 0.8863 0.9253
+                          recall     std 0.0048 0.0008
+                     false_alarm    mean 0.0559 0.0480
+                     false_alarm     std 0.0051 0.0025
+            all_0.1_recall_pgd20    mean 0.8530 0.4889
+            all_0.1_recall_pgd20     std 0.0040 0.0311
+           all_0.1_recall_strong    mean 0.8527 0.4705
+           all_0.1_recall_strong     std 0.0040 0.0263
+    all_0.1_provoked_false_alarm    mean 0.0914 0.2870
+    all_0.1_provoked_false_alarm     std 0.0106 0.0012
+            all_0.1_noise_recall    mean 0.8839 0.9195
+            all_0.1_noise_recall     std 0.0052 0.0004
+       all_0.1_noise_false_alarm    mean 0.0578 0.0715
+       all_0.1_noise_false_alarm     std 0.0049 0.0020
+           all_0.25_recall_pgd20    mean 0.8027 0.2367
+           all_0.25_recall_pgd20     std 0.0092 0.0213
+          all_0.25_recall_strong    mean 0.7928 0.2014
+          all_0.25_recall_strong     std 0.0145 0.0073
+   all_0.25_provoked_false_alarm    mean 0.2282 0.5632
+   all_0.25_provoked_false_alarm     std 0.0060 0.0187
+           all_0.25_noise_recall    mean 0.8858 0.9036
+           all_0.25_noise_recall     std 0.0043 0.0021
+      all_0.25_noise_false_alarm    mean 0.0650 0.1034
+      all_0.25_noise_false_alarm     std 0.0052 0.0038
+            all_0.5_recall_pgd20    mean 0.4934 0.1709
+            all_0.5_recall_pgd20     std 0.0576 0.1093
+           all_0.5_recall_strong    mean 0.4005 0.0164
+           all_0.5_recall_strong     std 0.0244 0.0098
+    all_0.5_provoked_false_alarm    mean 0.7308 0.9111
+    all_0.5_provoked_false_alarm     std 0.0504 0.0110
+            all_0.5_noise_recall    mean 0.9068 0.8442
+            all_0.5_noise_recall     std 0.0033 0.0039
+       all_0.5_noise_false_alarm    mean 0.1148 0.1424
+       all_0.5_noise_false_alarm     std 0.0009 0.0047
+         source_0.1_recall_pgd20    mean 0.8823 0.8553
+         source_0.1_recall_pgd20     std 0.0050 0.0011
+        source_0.1_recall_strong    mean 0.8819 0.8546
+        source_0.1_recall_strong     std 0.0047 0.0010
+ source_0.1_provoked_false_alarm    mean 0.0614 0.1576
+ source_0.1_provoked_false_alarm     std 0.0047 0.0140
+         source_0.1_noise_recall    mean 0.8860 0.9227
+         source_0.1_noise_recall     std 0.0054 0.0013
+    source_0.1_noise_false_alarm    mean 0.0560 0.0556
+    source_0.1_noise_false_alarm     std 0.0048 0.0014
+        source_0.25_recall_pgd20    mean 0.8768 0.6604
+        source_0.25_recall_pgd20     std 0.0053 0.0305
+       source_0.25_recall_strong    mean 0.8760 0.5939
+       source_0.25_recall_strong     std 0.0048 0.0060
+source_0.25_provoked_false_alarm    mean 0.0748 0.2435
+source_0.25_provoked_false_alarm     std 0.0091 0.0096
+        source_0.25_noise_recall    mean 0.8882 0.9207
+        source_0.25_noise_recall     std 0.0059 0.0009
+   source_0.25_noise_false_alarm    mean 0.0581 0.0711
+   source_0.25_noise_false_alarm     std 0.0050 0.0036
+         source_0.5_recall_pgd20    mean 0.8688 0.4465
+         source_0.5_recall_pgd20     std 0.0048 0.0294
+        source_0.5_recall_strong    mean 0.8649 0.4062
+        source_0.5_recall_strong     std 0.0063 0.0211
+ source_0.5_provoked_false_alarm    mean 0.1425 0.2821
+ source_0.5_provoked_false_alarm     std 0.0340 0.0013
+         source_0.5_noise_recall    mean 0.8920 0.9082
+         source_0.5_noise_recall     std 0.0074 0.0047
+    source_0.5_noise_false_alarm    mean 0.0669 0.0961
+    source_0.5_noise_false_alarm     std 0.0072 0.0052
+
+=== federated adversarial training, 3 seeds (mean/std) ===
+                         level_0 level_1    fat  fedavg
+                             acc    mean 0.9157  0.9291
+                             acc     std 0.0007  0.0071
+                          recall    mean 0.9172  0.9399
+                          recall     std 0.0335  0.0193
+                     false_alarm    mean 0.0857  0.0817
+                     false_alarm     std 0.0342  0.0334
+            all_0.1_recall_pgd20    mean 0.8679  0.6241
+            all_0.1_recall_pgd20     std 0.0205  0.0396
+           all_0.1_recall_strong    mean 0.8672  0.5715
+           all_0.1_recall_strong     std 0.0205  0.0523
+    all_0.1_provoked_false_alarm    mean 0.1561  0.2837
+    all_0.1_provoked_false_alarm     std 0.0656  0.0057
+            all_0.1_noise_recall    mean 0.9118  0.9353
+            all_0.1_noise_recall     std 0.0302  0.0185
+       all_0.1_noise_false_alarm    mean 0.0861  0.0973
+       all_0.1_noise_false_alarm     std 0.0334  0.0291
+           all_0.25_recall_pgd20    mean 0.8145  0.2586
+           all_0.25_recall_pgd20     std 0.0222  0.0180
+          all_0.25_recall_strong    mean 0.8087  0.2277
+          all_0.25_recall_strong     std 0.0249  0.0437
+   all_0.25_provoked_false_alarm    mean 0.2424  0.5127
+   all_0.25_provoked_false_alarm     std 0.0482  0.0193
+           all_0.25_noise_recall    mean 0.9116  0.9158
+           all_0.25_noise_recall     std 0.0276  0.0145
+      all_0.25_noise_false_alarm    mean 0.0970  0.1155
+      all_0.25_noise_false_alarm     std 0.0357  0.0195
+            all_0.5_recall_pgd20    mean 0.4880  0.2176
+            all_0.5_recall_pgd20     std 0.0028  0.0282
+           all_0.5_recall_strong    mean 0.3872  0.0366
+           all_0.5_recall_strong     std 0.0105  0.0315
+    all_0.5_provoked_false_alarm    mean 0.7427  0.8460
+    all_0.5_provoked_false_alarm     std 0.0138  0.0052
+            all_0.5_noise_recall    mean 0.9294  0.8637
+            all_0.5_noise_recall     std 0.0242  0.0082
+       all_0.5_noise_false_alarm    mean 0.1487  0.1439
+       all_0.5_noise_false_alarm     std 0.0358  0.0078
+         source_0.1_recall_pgd20    mean 0.9082  0.8861
+         source_0.1_recall_pgd20     std 0.0287  0.0247
+        source_0.1_recall_strong    mean 0.9080  0.8859
+        source_0.1_recall_strong     std 0.0287  0.0248
+ source_0.1_provoked_false_alarm    mean 0.0940  0.1796
+ source_0.1_provoked_false_alarm     std 0.0348  0.0377
+         source_0.1_noise_recall    mean 0.9164  0.9403
+         source_0.1_noise_recall     std 0.0323  0.0188
+    source_0.1_noise_false_alarm    mean 0.0854  0.0865
+    source_0.1_noise_false_alarm     std 0.0338  0.0314
+        source_0.25_recall_pgd20    mean 0.8971  0.7437
+        source_0.25_recall_pgd20     std 0.0223  0.0319
+       source_0.25_recall_strong    mean 0.8961  0.6691
+       source_0.25_recall_strong     std 0.0226  0.0238
+source_0.25_provoked_false_alarm    mean 0.1128  0.2467
+source_0.25_provoked_false_alarm     std 0.0381  0.0186
+        source_0.25_noise_recall    mean 0.9164  0.9386
+        source_0.25_noise_recall     std 0.0314  0.0173
+   source_0.25_noise_false_alarm    mean 0.0873  0.1001
+   source_0.25_noise_false_alarm     std 0.0330  0.0315
+         source_0.5_recall_pgd20    mean 0.8799  0.5467
+         source_0.5_recall_pgd20     std 0.0235  0.0301
+        source_0.5_recall_strong    mean 0.8743  0.4703
+        source_0.5_recall_strong     std 0.0291  0.0261
+ source_0.5_provoked_false_alarm    mean 0.1720  0.3016
+ source_0.5_provoked_false_alarm     std 0.0284  0.0516
+         source_0.5_noise_recall    mean 0.9187  0.9267
+         source_0.5_noise_recall     std 0.0306  0.0174
+    source_0.5_noise_false_alarm    mean 0.0970  0.1218
+    source_0.5_noise_false_alarm     std 0.0345  0.0301
+
+=== gate under attack (one seed) ===
+         variant  scope  eps  primary_recall  gate_recall_primary_attack  gate_recall_aware_attack  escalated_aware
+G0 (std shallow)    all 0.10          0.5247                      0.5626                    0.5798           0.4062
+G0 (std shallow)    all 0.25          0.2140                      0.2604                    0.4189           0.3484
+G0 (std shallow)    all 0.50          0.0449                      0.0454                    0.3105           0.0877
+G0 (std shallow) source 0.10          0.8557                      0.8753                    0.8529           0.1710
+G0 (std shallow) source 0.25          0.6426                      0.6832                    0.7004           0.3024
+G0 (std shallow) source 0.50          0.4452                      0.5432                    0.5987           0.3340
+G1 (adv shallow)    all 0.10          0.8488                      0.8600                    0.7989           0.2077
+G1 (adv shallow)    all 0.25          0.8065                      0.6424                    0.6011           0.4022
+G1 (adv shallow)    all 0.50          0.5557                      0.4095                    0.3742           0.6366
+G1 (adv shallow) source 0.10          0.8802                      0.9288                    0.8746           0.1858
+G1 (adv shallow) source 0.25          0.8740                      0.8996                    0.8155           0.2166
+G1 (adv shallow) source 0.50          0.8671                      0.8559                    0.7432           0.2873
+   G2 (adv both)    all 0.10          0.8488                      0.8406                    0.8396           0.2062
+   G2 (adv both)    all 0.25          0.8065                      0.6854                    0.6761           0.3966
+   G2 (adv both)    all 0.50          0.5557                      0.4456                    0.4331           0.6097
+   G2 (adv both) source 0.10          0.8802                      0.8684                    0.8677           0.1875
+   G2 (adv both) source 0.25          0.8740                      0.8544                    0.8518           0.2269
+   G2 (adv both) source 0.50          0.8671                      0.8151                    0.8095           0.2976
+
+=== cost: shallow, 1 thread ===
+   kind  threads                                    item      value  unit
+      -        1               rss after importing torch   279.5234   MiB
+shallow        1                              parameters 20993.0000 count
+shallow        1        weights as float32 (update size)    82.0039   KiB
+shallow        1                   saved state_dict file    84.2158   KiB
+shallow        1                rss after building model   284.5703   MiB
+shallow        1                   inference batch=1 p50     0.0347    ms
+shallow        1                   inference batch=1 p95     0.0614    ms
+shallow        1        inference batch=1 per row (mean)    38.7134    us
+shallow        1                  inference batch=50 p50     0.0876    ms
+shallow        1                  inference batch=50 p95     0.1272    ms
+shallow        1       inference batch=50 per row (mean)     1.8832    us
+shallow        1                 inference batch=500 p50     1.2190    ms
+shallow        1                 inference batch=500 p95     1.4045    ms
+shallow        1      inference batch=500 per row (mean)     2.5077    us
+shallow        1                inference batch=5000 p50    14.0964    ms
+shallow        1                inference batch=5000 p95    15.6091    ms
+shallow        1     inference batch=5000 per row (mean)     2.8630    us
+shallow        1                     rss after inference   299.4375   MiB
+shallow        1   local training: 3 epochs x 16740 rows     0.3137     s
+shallow        1                      rss after training   396.1758   MiB
+shallow        1                         peak rss so far   395.8711   MiB
+shallow        1  server aggregation fedavg (10 clients)     0.1358    ms
+shallow        1  server aggregation median (10 clients)     5.4349    ms
+shallow        1 server aggregation trimmed (10 clients)     5.2045    ms
+shallow        1    server aggregation krum (10 clients)     3.6451    ms
+
+=== cost: deep, 1 thread ===
+kind  threads                                    item      value  unit
+   -        1               rss after importing torch   279.5273   MiB
+deep        1                              parameters 54177.0000 count
+deep        1        weights as float32 (update size)   211.6289   KiB
+deep        1                   saved state_dict file   216.6123   KiB
+deep        1                rss after building model   284.8633   MiB
+deep        1                   inference batch=1 p50     0.1570    ms
+deep        1                   inference batch=1 p95     0.2934    ms
+deep        1        inference batch=1 per row (mean)   186.1010    us
+deep        1                  inference batch=50 p50     0.3288    ms
+deep        1                  inference batch=50 p95     0.4537    ms
+deep        1       inference batch=50 per row (mean)     6.9942    us
+deep        1                 inference batch=500 p50     1.8058    ms
+deep        1                 inference batch=500 p95     2.7213    ms
+deep        1      inference batch=500 per row (mean)     3.9500    us
+deep        1                inference batch=5000 p50    21.2856    ms
+deep        1                inference batch=5000 p95    31.6071    ms
+deep        1     inference batch=5000 per row (mean)     4.6385    us
+deep        1                     rss after inference   304.2891   MiB
+deep        1   local training: 3 epochs x 16740 rows     0.7893     s
+deep        1                      rss after training   397.6602   MiB
+deep        1                         peak rss so far   397.3945   MiB
+deep        1  server aggregation fedavg (10 clients)     0.5753    ms
+deep        1  server aggregation median (10 clients)    14.4952    ms
+deep        1 server aggregation trimmed (10 clients)    14.5303    ms
+deep        1    server aggregation krum (10 clients)     9.6073    ms
+
+=== cost: shallow, 4 threads ===
+   kind  threads                                    item      value  unit
+      -        4               rss after importing torch   279.5039   MiB
+shallow        4                              parameters 20993.0000 count
+shallow        4        weights as float32 (update size)    82.0039   KiB
+shallow        4                   saved state_dict file    84.2158   KiB
+shallow        4                rss after building model   284.5508   MiB
+shallow        4                   inference batch=1 p50     0.0456    ms
+shallow        4                   inference batch=1 p95     0.0543    ms
+shallow        4        inference batch=1 per row (mean)    46.3803    us
+shallow        4                  inference batch=50 p50     0.0875    ms
+shallow        4                  inference batch=50 p95     0.0977    ms
+shallow        4       inference batch=50 per row (mean)     1.7980    us
+shallow        4                 inference batch=500 p50     0.7981    ms
+shallow        4                 inference batch=500 p95     0.9088    ms
+shallow        4      inference batch=500 per row (mean)     1.5388    us
+shallow        4                inference batch=5000 p50     6.1523    ms
+shallow        4                inference batch=5000 p95     8.0218    ms
+shallow        4     inference batch=5000 per row (mean)     1.3253    us
+shallow        4                     rss after inference   299.9727   MiB
+shallow        4   local training: 3 epochs x 16740 rows     0.2725     s
+shallow        4                      rss after training   397.2148   MiB
+shallow        4                         peak rss so far   396.3711   MiB
+shallow        4  server aggregation fedavg (10 clients)     0.0619    ms
+shallow        4  server aggregation median (10 clients)     2.1124    ms
+shallow        4 server aggregation trimmed (10 clients)     1.6649    ms
+shallow        4    server aggregation krum (10 clients)     1.3858    ms
+
+=== keras timing ===
+     model  batch      method  p50_ms   p95_ms
+shallow_20      1     predict 81.3409 118.2739
+shallow_20      1      direct  2.3036   2.5740
+shallow_20      1 tf.function  0.5268   0.6139
+shallow_20     50     predict 82.8071 127.8451
+shallow_20     50      direct  2.2403   2.6898
+shallow_20     50 tf.function  0.6592   0.7334
+shallow_20    500     predict 96.4780 147.6278
+shallow_20    500      direct  2.8974   3.4375
+shallow_20    500 tf.function  0.9709   2.4550
+   deep_20      1     predict 52.8355 103.8849
+   deep_20      1      direct  6.7683   7.4164
+   deep_20      1 tf.function  0.3666   0.4279
+   deep_20     50     predict 51.9474  54.1533
+   deep_20     50      direct  7.0067   7.5765
+   deep_20     50 tf.function  0.5103   0.5526
+   deep_20    500     predict 64.3351  66.8305
+   deep_20    500      direct  7.9620   8.5873
+   deep_20    500 tf.function  1.0795   1.2210
+shallow_40      1     predict 49.4455  53.1303
+shallow_40      1      direct  1.5553   1.7338
+shallow_40      1 tf.function  0.3281   0.3658
+shallow_40     50     predict 52.0450  55.1206
+shallow_40     50      direct  1.7046   1.8287
+shallow_40     50 tf.function  0.3643   0.4180
+shallow_40    500     predict 62.6367  65.6056
+shallow_40    500      direct  2.1818   2.5546
+shallow_40    500 tf.function  0.7345   0.7881
+   deep_40      1     predict 49.4255  53.8607
+   deep_40      1      direct  6.7567   7.5165
+   deep_40      1 tf.function  0.3709   0.4523
+   deep_40     50     predict 52.3510  57.1662
+   deep_40     50      direct  7.2416   7.7057
+   deep_40     50 tf.function  0.5248   0.5634
+   deep_40    500     predict 65.2602  69.1790
+   deep_40    500      direct  8.1149   8.5271
+   deep_40    500 tf.function  1.2267   1.2903

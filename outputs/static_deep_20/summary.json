@@ -1,0 +1,32 @@
+{
+  "mode": "preloaded",
+  "seed": 42,
+  "batch_size": 50,
+  "fixed_model": "deep_20",
+  "n": 9300,
+  "batches": 186,
+  "n_switches": 0,
+  "accuracy": 0.9470967741935484,
+  "precision": 0.9651006711409396,
+  "recall": 0.927741935483871,
+  "f1": 0.9460526315789474,
+  "roc_auc": 0.9906009943346052,
+  "TN": 4494,
+  "FP": 156,
+  "FN": 336,
+  "TP": 4314,
+  "mean_predict_time_per_batch_s": 0.05241433461290604,
+  "p95_predict_time_per_batch_s": 0.05452253424959963,
+  "p99_predict_time_per_batch_s": 0.06328588800029147,
+  "mean_switch_time_s": 0.0,
+  "initial_load_time_s": 2.562722765000217,
+  "preload_time_s": 2.562722765000217,
+  "loop_elapsed_s": 9.785388897000303,
+  "rss_after_init_mb": 616.66796875,
+  "rss_final_mb": 578.60546875,
+  "rss_max_of_batch_snapshots_mb": 627.984375,
+  "models_used": [
+    "deep_20"
+  ],
+  "notes": "Modified paired reimplementation; scalers = StandardScaler fit on training data; timings are not equivalent to the authors' asynchronous scripts."
+}
